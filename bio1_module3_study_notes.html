@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology 1 — Module 3: Hormonal Control & Regulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EC;
+    --warm-white: #FEFCF8;
+    --forest: #2C4A2E;
+    --sage: #6B8F71;
+    --moss: #4A7C59;
+    --gold: #C9973A;
+    --amber: #E8B84B;
+    --rust: #B5572A;
+    --ink: #1C1C1C;
+    --muted: #6B6B6B;
+    --divider: #D8CEBB;
+    --plant-bg: #EBF2EC;
+    --animal-bg: #EAF0F5;
+    --human-bg: #F5EBF0;
+    --endocrine-bg: #F0EBF5;
+    --deep-blue: #2A3F5F;
+    --sky: #6B8FB5;
+    --plum: #6B4A7C;
+    --rose: #8F4A6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 1.2rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  nav .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--amber);
+    font-weight: 700;
+    font-style: italic;
+    padding: 1rem 1.5rem 1rem 0;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    margin-right: 0.5rem;
+    white-space: nowrap;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--forest);
+    color: white;
+    padding: 5rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,151,58,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 200px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(107,143,113,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .hero-meta-item span:first-child {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.4);
+  }
+  .hero-meta-item span:last-child {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+  .lesson-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .lesson-pill {
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid;
+  }
+  .pill-green { background: rgba(107,143,113,0.2); color: #A8CDB0; border-color: rgba(107,143,113,0.4); }
+  .pill-blue { background: rgba(107,143,181,0.2); color: #A8C0D8; border-color: rgba(107,143,181,0.4); }
+  .pill-rose { background: rgba(143,74,107,0.2); color: #D8A8C0; border-color: rgba(143,74,107,0.4); }
+  .pill-purple { background: rgba(107,74,124,0.2); color: #C0A8D8; border-color: rgba(107,74,124,0.4); }
+
+  /* MAIN */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+  /* LESSON SECTION */
+  .lesson-section {
+    margin-top: 5rem;
+    scroll-margin-top: 4rem;
+  }
+  .lesson-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--divider);
+  }
+  .lesson-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.12;
+    flex-shrink: 0;
+    margin-top: -0.3rem;
+  }
+  .lesson-title-group h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .lesson-title-group .lesson-code {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .lesson-objective {
+    background: var(--warm-white);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 2.5rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .lesson-objective strong { color: var(--ink); }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--warm-white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--divider);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .card p, .card li {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.25rem; }
+  .card .tag {
+    display: inline-block;
+    background: var(--cream);
+    border: 1px solid var(--divider);
+    padding: 0.15rem 0.6rem;
+    border-radius: 100px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+
+  /* COLORED CARD VARIANTS */
+  .card-plant { border-top: 3px solid var(--moss); }
+  .card-plant .card-icon { background: var(--plant-bg); }
+  .card-animal { border-top: 3px solid var(--sky); }
+  .card-animal .card-icon { background: var(--animal-bg); }
+  .card-human { border-top: 3px solid var(--rose); }
+  .card-human .card-icon { background: var(--human-bg); }
+  .card-endocrine { border-top: 3px solid var(--plum); }
+  .card-endocrine .card-icon { background: var(--endocrine-bg); }
+
+  /* WIDE TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 12px;
+    border: 1px solid var(--divider);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 600px;
+  }
+  thead tr {
+    background: var(--forest);
+    color: white;
+  }
+  thead th {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  tbody tr { border-bottom: 1px solid var(--divider); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+  tbody tr:hover { background: rgba(201,151,58,0.06); }
+  tbody td { padding: 0.85rem 1.2rem; color: var(--ink); vertical-align: top; }
+  tbody td:first-child { font-weight: 600; color: var(--forest); }
+  tbody td em { font-style: italic; color: var(--muted); font-size: 0.82rem; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .hb-green { background: var(--plant-bg); border: 1px solid rgba(74,124,89,0.25); }
+  .hb-blue { background: var(--animal-bg); border: 1px solid rgba(107,143,181,0.25); }
+  .hb-rose { background: var(--human-bg); border: 1px solid rgba(143,74,107,0.25); }
+  .hb-gold { background: #FDF7ED; border: 1px solid rgba(201,151,58,0.3); }
+  .highlight-box .hb-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .highlight-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+  .highlight-box p, .highlight-box li {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .highlight-box ul { padding-left: 1.2rem; }
+  .highlight-box li { margin-bottom: 0.2rem; }
+
+  /* TWO COLUMN */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* COMPARISON STRIP */
+  .comparison {
+    background: var(--warm-white);
+    border-radius: 12px;
+    border: 1px solid var(--divider);
+    overflow: hidden;
+    margin: 1.5rem 0;
+  }
+  .comparison-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ink);
+    color: white;
+  }
+  .comparison-header div {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .comparison-header div:first-child { border-right: 1px solid rgba(255,255,255,0.1); }
+  .comparison-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--divider);
+  }
+  .comparison-row:last-child { border-bottom: none; }
+  .comparison-row div {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .comparison-row div:first-child {
+    border-right: 1px solid var(--divider);
+    color: var(--forest);
+    font-weight: 500;
+  }
+
+  /* HORMONE BADGE */
+  .hormone-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--warm-white);
+    border: 1px solid var(--divider);
+    border-radius: 100px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 0.2rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .hb-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* SECTION DIVIDER */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.2rem;
+  }
+  .section-label span {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+  }
+
+  /* KEY TERM */
+  .key-term {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    background: rgba(201,151,58,0.1);
+    color: var(--rust);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* GLAND GRID */
+  .gland-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .gland-card {
+    background: var(--warm-white);
+    border-radius: 10px;
+    border: 1px solid var(--divider);
+    padding: 1.2rem;
+    transition: box-shadow 0.2s;
+  }
+  .gland-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .gland-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .gland-location {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--divider);
+  }
+  .hormone-list { list-style: none; padding: 0; }
+  .hormone-list li {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.6rem;
+    font-size: 0.83rem;
+  }
+  .hormone-list li strong {
+    color: var(--forest);
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+  }
+  .hormone-list li span {
+    color: var(--muted);
+    font-size: 0.79rem;
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--divider);
+    margin-left: 0.2rem;
+    margin-top: 0.1rem;
+  }
+
+  /* INVERTEBRATE TABLE */
+  .invert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .invert-card {
+    background: var(--warm-white);
+    border-radius: 10px;
+    border: 1px solid var(--divider);
+    overflow: hidden;
+  }
+  .invert-header {
+    background: var(--deep-blue);
+    color: white;
+    padding: 0.8rem 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .invert-body { padding: 1rem 1.2rem; }
+  .invert-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.83rem;
+    align-items: flex-start;
+  }
+  .invert-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sky);
+    min-width: 72px;
+    padding-top: 0.15rem;
+  }
+  .invert-value { color: var(--muted); line-height: 1.5; }
+
+  /* PLANT HORMONE CARD */
+  .phormone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+  }
+  .phormone-card {
+    background: var(--warm-white);
+    border-radius: 12px;
+    border: 1px solid var(--divider);
+    overflow: hidden;
+  }
+  .phormone-header {
+    padding: 1rem 1.4rem 0.8rem;
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .phormone-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-style: italic;
+  }
+  .phormone-type {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+  }
+  .type-promoter { background: rgba(74,124,89,0.12); color: var(--moss); }
+  .type-inhibitor { background: rgba(181,87,42,0.12); color: var(--rust); }
+  .type-mixed { background: rgba(201,151,58,0.12); color: var(--gold); }
+  .phormone-body { padding: 1rem 1.4rem; }
+  .phormone-meta { margin-bottom: 0.8rem; }
+  .phormone-meta small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .phormone-meta p { font-size: 0.84rem; color: var(--ink); }
+  .effects-list {
+    list-style: none;
+    padding: 0;
+  }
+  .effects-list li {
+    font-size: 0.83rem;
+    color: var(--muted);
+    padding: 0.2rem 0 0.2rem 1.1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .effects-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+    font-size: 0.75rem;
+  }
+
+  /* CALLOUT STRIP */
+  .callout {
+    background: linear-gradient(135deg, var(--forest) 0%, #1A3020 100%);
+    color: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    margin: 2.5rem 0;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 2rem; flex-shrink: 0; }
+  .callout h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--amber);
+  }
+  .callout p { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.65; }
+
+  /* FEEDBACK MECHANISM */
+  .feedback-steps {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: var(--warm-white);
+    border-radius: 12px;
+    border: 1px solid var(--divider);
+    overflow: hidden;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+  .feedback-step {
+    flex: 1;
+    min-width: 140px;
+    padding: 1.2rem;
+    border-right: 1px solid var(--divider);
+    position: relative;
+  }
+  .feedback-step:last-child { border-right: none; }
+  .feedback-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    opacity: 0.1;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .feedback-step h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .feedback-step p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* SUMMARY TABLE */
+  .summary-row td:nth-child(2) { font-family: 'DM Mono', monospace; font-size: 0.78rem; }
+  .action-positive { color: #2C7A3E; font-weight: 600; }
+  .action-negative { color: #B5392A; font-weight: 600; }
+
+  /* QUICK FACTS */
+  .quick-facts {
+    background: var(--warm-white);
+    border-radius: 12px;
+    border: 1px solid var(--divider);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .quick-facts h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--divider);
+  }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+  }
+  .fact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .fact-item .fact-q {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .fact-item .fact-a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--forest);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.78rem;
+    margin-top: 4rem;
+  }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ANIMATION */
+  .lesson-section { animation: fadeUp 0.6s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lesson-section:nth-child(2) { animation-delay: 0.1s; }
+  .lesson-section:nth-child(3) { animation-delay: 0.2s; }
+  .lesson-section:nth-child(4) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-title">BIO 1 · Module 3</div>
+  <a href="#lesson31">3.1 Plant Hormones</a>
+  <a href="#lesson32">3.2 Invertebrate & Vertebrate</a>
+  <a href="#lesson33">3.3 Human Endocrine</a>
+  <a href="#lesson34">3.4 Endocrine Glands</a>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Philippine Science High School · Biology 1</p>
+  <h1>Module 3: <em>Hormonal Control</em><br>&amp; Regulation</h1>
+  <p class="hero-sub">Comprehensive study notes covering plant hormones, invertebrate and vertebrate hormonal trends, the human endocrine system, and endocrine glands with their associated hormones.</p>
+  <div class="lesson-pills">
+    <span class="lesson-pill pill-green">Lesson 3.1 — Plant Hormones</span>
+    <span class="lesson-pill pill-blue">Lesson 3.2 — Trends &amp; Strategies</span>
+    <span class="lesson-pill pill-rose">Lesson 3.3 — Human Endocrine System</span>
+    <span class="lesson-pill pill-purple">Lesson 3.4 — Endocrine Glands</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══════════════════════════════════════
+       LESSON 3.1 — PLANT HORMONES
+  ══════════════════════════════════════ -->
+  <section class="lesson-section" id="lesson31">
+    <div class="lesson-header">
+      <div class="lesson-number">3.1</div>
+      <div class="lesson-title-group">
+        <div class="lesson-code">Lesson 3.1 · Module 3</div>
+        <h2>Plant Hormones</h2>
+      </div>
+    </div>
+
+    <div class="lesson-objective">
+      <strong>Objective:</strong> Compare and contrast the effects of various plant hormones (phytohormones) and understand their roles in plant growth, development, and response to the environment.
+    </div>
+
+    <div class="section-label"><span>Background</span></div>
+    <div class="highlight-box hb-green">
+      <div class="hb-icon">🌱</div>
+      <div>
+        <h4>What are Hormones?</h4>
+        <p>The word <em>"hormone"</em> comes from the Greek <span class="key-term">horman</span>, meaning <strong>"to stimulate."</strong> In both plants and animals, coordination and regulation of metabolism, growth, and morphogenesis primarily depends on chemical signals called hormones. Plant hormones are:</p>
+        <ul style="margin-top:0.5rem;">
+          <li>Active in <strong>extremely small amounts</strong></li>
+          <li>Synthesized in <strong>different parts</strong> of the plant body (not in a specific tissue or gland)</li>
+          <li>Capable of causing a physiological response <strong>at the site of production</strong> or transported to another tissue</li>
+          <li>Responsible for inducing chemical responses to control a <strong>specific physiological event</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label"><span>The Six Major Plant Hormones</span></div>
+    <div class="phormone-grid">
+
+      <!-- AUXIN -->
+      <div class="phormone-card">
+        <div class="phormone-header">
+          <span class="phormone-name">Auxin</span>
+          <span class="phormone-type type-promoter">Promoter</span>
+        </div>
+        <div class="phormone-body">
+          <div class="phormone-meta">
+            <small>Site of Synthesis</small>
+            <p>Shoot &amp; root apical meristem; young leaves</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Transport</small>
+            <p>Always transported <strong>polarly in a basipetal manner</strong> — from the tip downward toward the base</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Primary Effects</small>
+            <ul class="effects-list">
+              <li>Promotes <strong>cell elongation</strong></li>
+              <li>Regulates <strong>phototropism</strong> and <strong>gravitropism</strong> (auxin moves away from light, concentrating on the dark side, making that side grow faster so the plant bends toward light)</li>
+              <li>Stimulates root growth and development</li>
+            </ul>
+          </div>
+          <div class="phormone-meta">
+            <small>Agricultural Uses</small>
+            <ul class="effects-list">
+              <li><strong>Apical dominance</strong> — inhibits lateral bud growth while main shoot grows</li>
+              <li>Stimulates rooting of cuttings</li>
+              <li>Induces <strong>parthenocarpic (seedless) fruits</strong></li>
+              <li>Promotes flowering in pineapple</li>
+              <li>Prevents premature fruit drop</li>
+              <li>Prevents potato sprouting</li>
+              <li>Used as a <strong>herbicide (weed killer)</strong></li>
+              <li>Differentiates xylem and phloem</li>
+              <li>Increases female flowers in cucurbits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- CYTOKININS -->
+      <div class="phormone-card">
+        <div class="phormone-header">
+          <span class="phormone-name">Cytokinins</span>
+          <span class="phormone-type type-promoter">Promoter</span>
+        </div>
+        <div class="phormone-body">
+          <div class="phormone-meta">
+            <small>Site of Synthesis</small>
+            <p>Actively dividing cells — seeds, leaves, fruits, and root tips</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Types</small>
+            <p><em>Synthetic:</em> Kinetin, 6-Benzylamino purine (BAP) &nbsp;|&nbsp; <em>Natural:</em> Zeatin, Isopentenyl adenine (i⁶Ade)</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Effects</small>
+            <ul class="effects-list">
+              <li>Promotes <strong>cell division (cytokinesis)</strong></li>
+              <li>Delays leaf aging — <strong>anti-senescence</strong></li>
+              <li>Stimulates shoot growth</li>
+              <li>Works with auxins to balance root and shoot development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETHYLENE -->
+      <div class="phormone-card">
+        <div class="phormone-header">
+          <span class="phormone-name">Ethylene</span>
+          <span class="phormone-type type-mixed">Mixed</span>
+        </div>
+        <div class="phormone-body">
+          <div class="phormone-meta">
+            <small>Note</small>
+            <p>The only <strong>gaseous plant hormone</strong> — released by ripening fruit and spreads to surrounding fruit, causing mass ripening</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Effects</small>
+            <ul class="effects-list">
+              <li>Promotes <strong>fruit ripening</strong></li>
+              <li>Stimulates leaf and flower <strong>abscission</strong> (dropping)</li>
+              <li>Helps plants respond to stress (flooding, injury)</li>
+              <li>Inhibits stem elongation</li>
+              <li>Determines sex of flowers in some monoecious plants</li>
+            </ul>
+          </div>
+          <div class="highlight-box hb-gold" style="margin:0; padding:0.7rem 1rem; border-radius:8px;">
+            <div>
+              <p><strong>💡 Fun fact:</strong> This is why storing a ripe banana near unripe fruit speeds ripening — the ethylene gas diffuses and triggers ripening in the unripe fruit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABSCISIC ACID -->
+      <div class="phormone-card">
+        <div class="phormone-header">
+          <span class="phormone-name">Abscisic Acid</span>
+          <span class="phormone-type type-inhibitor">Inhibitor</span>
+        </div>
+        <div class="phormone-body">
+          <div class="phormone-meta">
+            <small>Also known as</small>
+            <p>The <strong>"Stress Hormone"</strong> — responds to adverse environmental conditions</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Effects</small>
+            <ul class="effects-list">
+              <li><strong>Inhibits growth</strong></li>
+              <li>Promotes <strong>seed dormancy</strong></li>
+              <li>Causes <strong>stomatal closure</strong> during water stress (drought response)</li>
+              <li>Produces seed storage proteins</li>
+              <li>Prevents premature seed germination</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GIBBERELLINS -->
+      <div class="phormone-card">
+        <div class="phormone-header">
+          <span class="phormone-name">Gibberellins</span>
+          <span class="phormone-type type-promoter">Promoter</span>
+        </div>
+        <div class="phormone-body">
+          <div class="phormone-meta">
+            <small>Mechanism</small>
+            <p>Promotes leaf and stem elongation by stimulating <strong>both cell division and cell elongation</strong> simultaneously</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Effects</small>
+            <ul class="effects-list">
+              <li>Breaks <strong>seed dormancy</strong> and promotes germination</li>
+              <li>Helps with flowering and fruit development</li>
+              <li>Promotes growth of fruits (e.g., larger, seedless grapes when treated with GA)</li>
+            </ul>
+          </div>
+          <div class="highlight-box hb-green" style="margin:0; padding:0.7rem 1rem; border-radius:8px;">
+            <p><strong>🍇 Agricultural application:</strong> GA-treated grapes are much larger and more loosely clustered than untreated ones — useful for the grape industry.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRASSINOSTEROIDS -->
+      <div class="phormone-card">
+        <div class="phormone-header">
+          <span class="phormone-name">Brassinosteroids</span>
+          <span class="phormone-type type-promoter">Promoter</span>
+        </div>
+        <div class="phormone-body">
+          <div class="phormone-meta">
+            <small>Chemical Nature</small>
+            <p><strong>Polyhydroxylated plant steroid hormones</strong> — structurally similar to animal steroid hormones</p>
+          </div>
+          <div class="phormone-meta">
+            <small>Effects</small>
+            <ul class="effects-list">
+              <li>Promote <strong>cell expansion and elongation</strong></li>
+              <li>Support vascular tissue development</li>
+              <li>Enhance <strong>stress resistance</strong></li>
+              <li>Work synergistically with auxins and gibberellins for overall growth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end phormone-grid -->
+
+    <!-- COMPARISON TABLE -->
+    <div class="section-label"><span>Quick Comparison</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hormone</th>
+            <th>Primary Action</th>
+            <th>Key Effect on Growth</th>
+            <th>Notable Distinguishing Feature</th>
+          </tr>
+        </thead>
+        <tbody class="summary-row">
+          <tr>
+            <td>Auxin</td>
+            <td>Cell elongation</td>
+            <td class="action-positive">Promotes</td>
+            <td>Polar (basipetal) transport; causes phototropism</td>
+          </tr>
+          <tr>
+            <td>Cytokinins</td>
+            <td>Cell division</td>
+            <td class="action-positive">Promotes</td>
+            <td>Delays senescence; opposes auxin in lateral growth</td>
+          </tr>
+          <tr>
+            <td>Ethylene</td>
+            <td>Fruit ripening / abscission</td>
+            <td class="action-negative">Inhibits elongation</td>
+            <td>Only gaseous hormone; triggers mass ripening</td>
+          </tr>
+          <tr>
+            <td>Abscisic Acid</td>
+            <td>Stress response / dormancy</td>
+            <td class="action-negative">Inhibits</td>
+            <td>Closes stomata; promotes seed dormancy</td>
+          </tr>
+          <tr>
+            <td>Gibberellins</td>
+            <td>Stem/leaf elongation + seed germination</td>
+            <td class="action-positive">Promotes</td>
+            <td>Stimulates both cell division AND elongation</td>
+          </tr>
+          <tr>
+            <td>Brassinosteroids</td>
+            <td>Cell expansion + stress tolerance</td>
+            <td class="action-positive">Promotes</td>
+            <td>Steroid structure; synergistic with auxins &amp; gibberellins</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       LESSON 3.2 — TRENDS & STRATEGIES
+  ══════════════════════════════════════ -->
+  <section class="lesson-section" id="lesson32">
+    <div class="lesson-header">
+      <div class="lesson-number" style="color:var(--sky)">3.2</div>
+      <div class="lesson-title-group">
+        <div class="lesson-code">Lesson 3.2 · Module 3</div>
+        <h2>Trends &amp; Strategies in Hormonal Control</h2>
+      </div>
+    </div>
+
+    <div class="lesson-objective">
+      <strong>Objective:</strong> Describe the trends and various strategies used by different organisms (invertebrates and vertebrates) in hormonal control and regulation.
+    </div>
+
+    <div class="highlight-box hb-blue" style="margin-bottom:2rem;">
+      <div class="hb-icon">📡</div>
+      <div>
+        <h4>The Core Concept: Long-Distance Chemical Communication</h4>
+        <p>Our bodies (and those of other animals) have cells that send <strong>chemical signals</strong> to other cells, influencing their behavior. This <em>long-distance intercellular communication, coordination, and control</em> is vital for <strong>homeostasis</strong> — it is the basic function of the endocrine system. Hormones act as chemical messengers traveling via the bloodstream (in animals) or vascular tissue (in plants) to reach target cells.</p>
+      </div>
+    </div>
+
+    <div class="section-label"><span>The Invertebrate Endocrine System</span></div>
+    <div class="invert-grid">
+      <div class="invert-card">
+        <div class="invert-header">🪱 Annelids</div>
+        <div class="invert-body">
+          <div class="invert-row">
+            <span class="invert-label">Hormone</span>
+            <span class="invert-value"><strong>Nereidine</strong></span>
+          </div>
+          <div class="invert-row">
+            <span class="invert-label">Location</span>
+            <span class="invert-value">Stored in a complex acting as a <strong>neurohormonal organ</strong>, located just above the cerebral ganglion</span>
+          </div>
+          <div class="invert-row">
+            <span class="invert-label">Function</span>
+            <span class="invert-value"><strong>Inhibits sexual development</strong> — when present, gametes do not mature; when removed, sexual maturation proceeds</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="invert-card">
+        <div class="invert-header">🐚 Mollusks</div>
+        <div class="invert-body">
+          <div class="invert-row">
+            <span class="invert-label">Hormones</span>
+            <span class="invert-value">Glycoproteins, modified amino acids, peptides, polypeptides, prostaglandins, steroid hormones</span>
+          </div>
+          <div class="invert-row">
+            <span class="invert-label">Functions</span>
+            <span class="invert-value">
+              <strong>Glycoproteins</strong> — control growth and development<br>
+              <strong>Modified amino acids</strong> — movement, feeding behavior, stress responses<br>
+              <strong>Peptides</strong> — regulate metabolism, water balance, reproduction<br>
+              <strong>Polypeptides</strong> — shell formation, growth, reproductive cycles<br>
+              <strong>Prostaglandins</strong> — spawning (egg/sperm release), immune responses and healing<br>
+              <strong>Steroid hormones</strong> — sexual development and maturation
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="invert-card">
+        <div class="invert-header">🦗 Arthropods</div>
+        <div class="invert-body">
+          <div class="invert-row">
+            <span class="invert-label">Hormone</span>
+            <span class="invert-value"><strong>Ecdysone</strong> (molting hormone)</span>
+          </div>
+          <div class="invert-row">
+            <span class="invert-label">Location</span>
+            <span class="invert-value">Arthropod brain produces <strong>neurohormones</strong> and stores them in <strong>neurohemal organs</strong> which may have an endocrine portion</span>
+          </div>
+          <div class="invert-row">
+            <span class="invert-label">Functions</span>
+            <span class="invert-value">Molting (ecdysis), diapause, reproduction, osmoregulation, metabolism, and muscle contraction</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="invert-card">
+        <div class="invert-header">⭐ Echinoderms</div>
+        <div class="invert-body">
+          <div class="invert-row">
+            <span class="invert-label">Hormone</span>
+            <span class="invert-value"><strong>Gonad-stimulating substance</strong></span>
+          </div>
+          <div class="invert-row">
+            <span class="invert-label">Location</span>
+            <span class="invert-value">Secreted by the <strong>radial nerves</strong> into the body cavity about one hour after spawning; also found in ovaries (sea urchins)</span>
+          </div>
+          <div class="invert-row">
+            <span class="invert-label">Function</span>
+            <span class="invert-value">Causes the formation of a molecule which <strong>induces oocyte maturation and spawning</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label"><span>The Vertebrate Endocrine System</span></div>
+    <div class="highlight-box hb-blue">
+      <div class="hb-icon">🐘</div>
+      <div>
+        <h4>Overview of the Vertebrate Endocrine System</h4>
+        <p>The vertebrate endocrine system is a <strong>network of glands and organs</strong> that produce and release hormones into the bloodstream. These hormones act like chemical messengers and control many body functions such as:</p>
+        <ul style="margin-top:0.4rem;">
+          <li><strong>Growth</strong> — regulated primarily by growth hormone from the pituitary</li>
+          <li><strong>Metabolism</strong> — regulated by thyroid hormones, insulin, glucagon</li>
+          <li><strong>Reproduction</strong> — controlled by gonadotropins and sex hormones</li>
+          <li><strong>Stress response</strong> — the "fight-or-flight" response via epinephrine and cortisol</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">💡</div>
+      <div>
+        <h3>Why Do Endocrine Systems Differ Across Organisms?</h3>
+        <p>Endocrine systems differ in structure and complexity because they have evolved in parallel with the organism's overall body plan and lifestyle. Simpler organisms (like annelids) require only basic chemical signals for reproduction, while complex vertebrates need an elaborate network of interconnected glands for precise control of development, metabolism, and behavior. The trend across the animal kingdom is toward increasing specialization, centralization, and integration of the endocrine system — from diffuse neurohormonal organs in invertebrates to a fully integrated hypothalamus-pituitary axis in vertebrates.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       LESSON 3.3 — HUMAN ENDOCRINE SYSTEM
+  ══════════════════════════════════════ -->
+  <section class="lesson-section" id="lesson33">
+    <div class="lesson-header">
+      <div class="lesson-number" style="color:var(--rose)">3.3</div>
+      <div class="lesson-title-group">
+        <div class="lesson-code">Lesson 3.3 · Module 3</div>
+        <h2>The Human Endocrine System</h2>
+      </div>
+    </div>
+
+    <div class="lesson-objective">
+      <strong>Objectives:</strong> Describe the functions of the human endocrine system and correlate these with those of other body systems; discuss the relationship between the hypothalamus and the pituitary gland.
+    </div>
+
+    <div class="section-label"><span>The Pituitary Gland — The "Master Gland"</span></div>
+    <div class="two-col">
+      <div class="highlight-box hb-rose" style="margin:0;">
+        <div class="hb-icon">🧠</div>
+        <div>
+          <h4>Location &amp; Structure</h4>
+          <ul>
+            <li>Located at the <strong>base of the brain</strong></li>
+            <li>Connected directly to the <strong>hypothalamus</strong></li>
+            <li>Has two distinct lobes with different roles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-box hb-rose" style="margin:0;">
+        <div class="hb-icon">👑</div>
+        <div>
+          <h4>Why "Master Gland"?</h4>
+          <p>Its hormones <strong>control other endocrine glands</strong>, instructing them to secrete either more or less of their own hormones. This makes it the central regulator of the entire endocrine cascade.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label"><span>Pituitary Lobes</span></div>
+    <div class="comparison">
+      <div class="comparison-header">
+        <div>Anterior Lobe (Adenohypophysis)</div>
+        <div>Posterior Lobe (Neurohypophysis)</div>
+      </div>
+      <div class="comparison-row">
+        <div><strong>Synthesizes its own hormones</strong> independently</div>
+        <div><strong>Stores &amp; releases</strong> hormones synthesized by the hypothalamus</div>
+      </div>
+      <div class="comparison-row">
+        <div>GH, PRL, TSH, ACTH, FSH, LH, MSH (7 hormones)</div>
+        <div>ADH and Oxytocin (2 hormones)</div>
+      </div>
+    </div>
+
+    <div class="section-label"><span>Focus: Growth Hormone (GH) / Somatotropin</span></div>
+    <div class="feedback-steps">
+      <div class="feedback-step">
+        <div class="feedback-step-num">1</div>
+        <h4>GH Released</h4>
+        <p>Anterior pituitary releases Growth Hormone (also called somatotropin)</p>
+      </div>
+      <div class="feedback-step">
+        <div class="feedback-step-num">2</div>
+        <h4>IGF-1 Produced</h4>
+        <p>GH triggers the <strong>liver</strong> to produce insulin-like growth factor (IGF-1)</p>
+      </div>
+      <div class="feedback-step">
+        <div class="feedback-step-num">3</div>
+        <h4>Cell Proliferation</h4>
+        <p>IGF-1 enhances <strong>cellular proliferation</strong> in skeletal muscle and cartilage</p>
+      </div>
+      <div class="feedback-step">
+        <div class="feedback-step-num">4</div>
+        <h4>Protein Synthesis</h4>
+        <p>Increased amino acid uptake from bloodstream for <strong>protein synthesis</strong></p>
+      </div>
+      <div class="feedback-step">
+        <div class="feedback-step-num">5</div>
+        <h4>Feedback Control</h4>
+        <p>High IGF-1 triggers hypothalamus to release <strong>GHIH</strong>, stopping more GH release</p>
+      </div>
+    </div>
+
+    <div class="highlight-box hb-gold">
+      <div class="hb-icon">⚖️</div>
+      <div>
+        <h4>Hypothalamus Controls GH via Two Hormones</h4>
+        <ul>
+          <li><strong>GHRH</strong> (Growth Hormone-Releasing Hormone) — stimulates the anterior pituitary to release GH</li>
+          <li><strong>GHIH</strong> (Growth Hormone-Inhibiting Hormone / Somatostatin) — released when high IGF-1 is detected; inhibits the anterior pituitary from releasing more GH</li>
+        </ul>
+        <p style="margin-top:0.5rem;"><em>This is a classic example of <strong>negative feedback regulation</strong> maintaining hormonal homeostasis.</em></p>
+      </div>
+    </div>
+
+    <div class="highlight-box hb-rose" style="margin-top:1rem;">
+      <div class="hb-icon">📚</div>
+      <div>
+        <h4>Other Functions of GH (Somatotropin)</h4>
+        <ul>
+          <li>Stimulates <strong>adipose cells</strong> to break down stored fat and release fatty acids into bloodstream</li>
+          <li>Primarily <strong>anabolic function</strong> — promotes protein synthesis and tissue building (both directly and indirectly via IGF-1)</li>
+          <li>Disorders: <strong>Gigantism</strong> (abnormally large amounts of GH in childhood) and <strong>Dwarfism</strong> (deficient amount of GH)</li>
+        </ul>
+        <p style="margin-top:0.6rem; font-size:0.82rem; color:var(--muted);">🔍 <em>Notable case: Adam Rainer is the only known person to have been both a dwarf and a giant in a single lifetime — a unique medical case.</em></p>
+      </div>
+    </div>
+
+    <div class="section-label"><span>Key Human Endocrine Glands Overview</span></div>
+    <div class="gland-grid">
+
+      <div class="gland-card">
+        <div class="gland-name">🧠 Pineal Gland</div>
+        <div class="gland-location">Located inside the brain</div>
+        <ul class="hormone-list">
+          <li><strong>Melatonin</strong><span>Regulates biological (circadian) rhythms; effective antioxidant that protects the central nervous system from free radicals. This hormone explains why you feel sleepy at night.</span></li>
+        </ul>
+      </div>
+
+      <div class="gland-card">
+        <div class="gland-name">🦋 Thyroid Gland</div>
+        <div class="gland-location">Below the larynx, in front of the trachea (butterfly-shaped, two lobes)</div>
+        <ul class="hormone-list">
+          <li><strong>Thyroxine &amp; Triiodothyronine</strong><span>Stimulate and maintain metabolism; crucial for brain development, bone health, and digestion</span></li>
+          <li><strong>Calcitonin</strong><span>Reduces blood Ca²⁺ levels (antagonist to PTH)</span></li>
+        </ul>
+      </div>
+
+      <div class="gland-card">
+        <div class="gland-name">🫘 Parathyroid Gland</div>
+        <div class="gland-location">Posterior surface of the thyroid gland (4 tiny glands)</div>
+        <ul class="hormone-list">
+          <li><strong>Parathyroid Hormone (PTH)</strong><span>Increases blood Ca²⁺ levels when calcium ion levels are below normal. Works opposite to calcitonin.</span></li>
+        </ul>
+      </div>
+
+      <div class="gland-card">
+        <div class="gland-name">⚡ Adrenal Glands</div>
+        <div class="gland-location">One on top of each kidney (two parts: cortex and medulla)</div>
+        <ul class="hormone-list">
+          <li><strong>Aldosterone</strong><span>(Cortex) Increases blood Na⁺ levels; increases K⁺ secretion</span></li>
+          <li><strong>Cortisol / Corticosterone / Cortisone</strong><span>(Cortex) Increase blood glucose; anti-inflammatory effects</span></li>
+          <li><strong>Epinephrine &amp; Norepinephrine</strong><span>(Medulla) Fight-or-flight response; increases blood glucose and metabolic activities</span></li>
+        </ul>
+      </div>
+
+      <div class="gland-card">
+        <div class="gland-name">🔬 Pancreas</div>
+        <div class="gland-location">Underneath the stomach</div>
+        <ul class="hormone-list">
+          <li><strong>Insulin</strong><span>Reduces blood glucose levels (released after eating sweets — stores sugar in cells)</span></li>
+          <li><strong>Glucagon</strong><span>Increases blood glucose levels</span></li>
+        </ul>
+        <div style="margin-top:0.6rem; padding:0.5rem 0.7rem; background:var(--plant-bg); border-radius:6px; font-size:0.76rem; color:var(--muted);">
+          ⚠️ <strong>Special note:</strong> The pancreas functions as <strong>both an exocrine and endocrine gland</strong> — exocrine cells secrete digestive enzymes through ducts; endocrine cells (islets of Langerhans) secrete hormones directly into the blood.
+        </div>
+      </div>
+
+      <div class="gland-card">
+        <div class="gland-name">♀️ Ovaries</div>
+        <div class="gland-location">Female reproductive gonads</div>
+        <ul class="hormone-list">
+          <li><strong>Estrogen</strong><span>Promotes uterine lining growth; responsible for female secondary sexual characteristics</span></li>
+          <li><strong>Progestins / Progesterone</strong><span>Promote and maintain uterine lining growth; essential for pregnancy maintenance</span></li>
+        </ul>
+      </div>
+
+      <div class="gland-card">
+        <div class="gland-name">♂️ Testes</div>
+        <div class="gland-location">Male reproductive gonads</div>
+        <ul class="hormone-list">
+          <li><strong>Androgens (e.g., Testosterone)</strong><span>Regulate, promote, and maintain sperm production; responsible for male secondary sexual characteristics (deeper voice, facial hair, etc.)</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="quick-facts">
+      <h4>🧪 Quick Recall: Hormone → Response</h4>
+      <div class="facts-grid">
+        <div class="fact-item">
+          <span class="fact-q">Running a marathon (burst of energy, fast heart rate)</span>
+          <span class="fact-a">→ Adrenaline (Epinephrine)</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-q">Blood sugar rises after eating sweets → cells store sugar</span>
+          <span class="fact-a">→ Insulin</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-q">Boy develops deeper voice &amp; facial hair during puberty</span>
+          <span class="fact-a">→ Testosterone</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-q">Feeling sleepy at night</span>
+          <span class="fact-a">→ Melatonin</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-q">Still feeling hungry after eating</span>
+          <span class="fact-a">→ Ghrelin / disrupted insulin/glucagon</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-q">Blood calcium too low → calcium absorbed from bones</span>
+          <span class="fact-a">→ PTH (Parathyroid Hormone)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════
+       LESSON 3.4 — ENDOCRINE GLANDS & HORMONES
+  ══════════════════════════════════════ -->
+  <section class="lesson-section" id="lesson34">
+    <div class="lesson-header">
+      <div class="lesson-number" style="color:var(--plum)">3.4</div>
+      <div class="lesson-title-group">
+        <div class="lesson-code">Lesson 3.4 · Module 3</div>
+        <h2>Endocrine Glands &amp; Their Associated Hormones</h2>
+      </div>
+    </div>
+
+    <div class="lesson-objective">
+      <strong>Objectives:</strong> Differentiate between exocrine and endocrine glands; list down major endocrine glands and their corresponding secretions and explain their corresponding physiology.
+    </div>
+
+    <div class="section-label"><span>Endocrine vs. Exocrine Glands</span></div>
+    <div class="comparison">
+      <div class="comparison-header">
+        <div>Endocrine Glands</div>
+        <div>Exocrine Glands</div>
+      </div>
+      <div class="comparison-row">
+        <div><strong>Ductless</strong> — no ducts</div>
+        <div>Have <strong>ducts</strong> to carry secretions</div>
+      </div>
+      <div class="comparison-row">
+        <div>Secrete hormones <strong>directly into surrounding fluid</strong> → bloodstream</div>
+        <div>Release substances <strong>outside the body</strong> or into body cavities via ducts</div>
+      </div>
+      <div class="comparison-row">
+        <div>Products: <strong>Hormones</strong> (chemical messengers)</div>
+        <div>Products: <strong>Enzymes, sweat, sebum</strong>, etc.</div>
+      </div>
+      <div class="comparison-row">
+        <div><em>Examples: Thyroid, pituitary, adrenal glands</em></div>
+        <div><em>Examples: Sebaceous glands, sweat glands, salivary glands</em></div>
+      </div>
+      <div class="comparison-row">
+        <div colspan="2" style="grid-column:1/-1; color:var(--rust); font-weight:600; font-size:0.83rem;">⚠️ Special case: The <strong>Pancreas</strong> functions as BOTH — exocrine cells secrete digestive enzymes through ducts; endocrine cells secrete insulin and glucagon directly into the blood.</div>
+      </div>
+    </div>
+
+    <div class="section-label"><span>Complete Hormone Reference Table</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Endocrine Gland</th>
+            <th>Hormone(s)</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">Hypothalamus</td>
+            <td>Releasing &amp; Inhibiting Hormones</td>
+            <td>Regulate hormone release from pituitary gland; produce oxytocin; produce uterine contractions and milk secretion in females</td>
+          </tr>
+          <tr>
+            <td>Antidiuretic Hormone (ADH)</td>
+            <td>Water reabsorption from kidneys; vasoconstriction to increase blood pressure</td>
+          </tr>
+          <tr>
+            <td rowspan="7">Pituitary (Anterior)</td>
+            <td>Growth Hormone (GH)</td>
+            <td>Promotes growth of body tissues, protein synthesis; metabolic functions</td>
+          </tr>
+          <tr>
+            <td>Prolactin (PRL)</td>
+            <td>Promotes milk production</td>
+          </tr>
+          <tr>
+            <td>Thyroid Stimulating Hormone (TSH)</td>
+            <td>Stimulates thyroid hormone release</td>
+          </tr>
+          <tr>
+            <td>Adrenocorticotropic Hormone (ACTH)</td>
+            <td>Stimulates hormone release by adrenal cortex (glucocorticoids)</td>
+          </tr>
+          <tr>
+            <td>Follicle-Stimulating Hormone (FSH)</td>
+            <td>Stimulates gamete production (ova and sperm); secretion of estradiol</td>
+          </tr>
+          <tr>
+            <td>Luteinizing Hormone (LH)</td>
+            <td>Stimulates androgen production by gonads; ovulation; secretion of progesterone</td>
+          </tr>
+          <tr>
+            <td>Melanocyte-Stimulating Hormone (MSH)</td>
+            <td>Stimulates melanocytes of the skin, increasing melanin pigment production</td>
+          </tr>
+          <tr>
+            <td rowspan="2">Pituitary (Posterior)</td>
+            <td>Antidiuretic Hormone (ADH)</td>
+            <td>Stimulates water reabsorption by kidneys</td>
+          </tr>
+          <tr>
+            <td>Oxytocin</td>
+            <td>Stimulates uterine contractions during childbirth; milk ejection; stimulates ductus deferens and prostate gland contraction during emission</td>
+          </tr>
+          <tr>
+            <td rowspan="3">Thyroid</td>
+            <td>Thyroxine (T4)</td>
+            <td rowspan="2">Stimulate and maintain metabolism; growth and development</td>
+          </tr>
+          <tr>
+            <td>Triiodothyronine (T3)</td>
+          </tr>
+          <tr>
+            <td>Calcitonin</td>
+            <td>Reduces blood Ca²⁺ levels</td>
+          </tr>
+          <tr>
+            <td>Parathyroid</td>
+            <td>Parathyroid Hormone (PTH)</td>
+            <td>Increases blood Ca²⁺ levels</td>
+          </tr>
+          <tr>
+            <td rowspan="2">Adrenal (Cortex)</td>
+            <td>Aldosterone</td>
+            <td>Increases blood Na⁺ levels; increases K⁺ secretion</td>
+          </tr>
+          <tr>
+            <td>Cortisol, Corticosterone, Cortisone</td>
+            <td>Increase blood glucose levels; anti-inflammatory effects</td>
+          </tr>
+          <tr>
+            <td>Adrenal (Medulla)</td>
+            <td>Epinephrine, Norepinephrine</td>
+            <td>Stimulate fight-or-flight response; increase blood glucose levels; increase metabolic activities</td>
+          </tr>
+          <tr>
+            <td rowspan="2">Pancreas</td>
+            <td>Insulin</td>
+            <td>Reduces blood glucose levels</td>
+          </tr>
+          <tr>
+            <td>Glucagon</td>
+            <td>Increases blood glucose levels</td>
+          </tr>
+          <tr>
+            <td>Pineal Gland</td>
+            <td>Melatonin</td>
+            <td>Regulates some biological rhythms; protects the CNS from free radicals (antioxidant)</td>
+          </tr>
+          <tr>
+            <td>Testes</td>
+            <td>Androgens (e.g., Testosterone)</td>
+            <td>Regulate, promote, increase or maintain sperm production; male secondary sexual characteristics</td>
+          </tr>
+          <tr>
+            <td rowspan="2">Ovaries</td>
+            <td>Estrogen</td>
+            <td>Promotes uterine lining growth; female secondary sexual characteristics</td>
+          </tr>
+          <tr>
+            <td>Progestins</td>
+            <td>Promote and maintain uterine lining growth</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-label"><span>Calcium Balance: The Thyroid–Parathyroid Antagonism</span></div>
+    <div class="highlight-box hb-gold">
+      <div class="hb-icon">⚖️</div>
+      <div>
+        <h4>Calcitonin vs. PTH — A Classic Antagonistic Pair</h4>
+        <ul>
+          <li><strong>Calcitonin</strong> (from the thyroid) → <span style="color:var(--rust)">↓ blood Ca²⁺</span> — released when calcium is too high; promotes calcium deposition into bones</li>
+          <li><strong>PTH</strong> (from the parathyroid) → <span style="color:var(--forest)">↑ blood Ca²⁺</span> — released when calcium is too low; promotes calcium release from bones and absorption in the kidneys</li>
+        </ul>
+        <p style="margin-top:0.5rem;">Together, these two hormones maintain precise blood calcium homeostasis — essential for muscle contraction, nerve function, and blood clotting.</p>
+      </div>
+    </div>
+
+    <div class="section-label"><span>Glands Located in the Brain</span></div>
+    <div class="two-col">
+      <div class="card card-endocrine">
+        <div class="card-icon" style="background:var(--endocrine-bg);">🧠</div>
+        <div class="tag">Brain Gland 1</div>
+        <h3>Hypothalamus</h3>
+        <p>The <strong>command center</strong> — produces releasing/inhibiting hormones that regulate the pituitary, and produces ADH and oxytocin (which are stored in the posterior pituitary). Acts as the link between the nervous system and the endocrine system.</p>
+      </div>
+      <div class="card card-endocrine">
+        <div class="card-icon" style="background:var(--endocrine-bg);">🔮</div>
+        <div class="tag">Brain Gland 2</div>
+        <h3>Pituitary Gland</h3>
+        <p>The <strong>"master gland"</strong> — located at the base of the brain, connected to the hypothalamus. Secretes hormones that regulate all other major endocrine glands in the body.</p>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:center; margin:0.8rem 0 0.5rem;">
+      <div class="card card-endocrine" style="max-width:340px;">
+        <div class="card-icon" style="background:var(--endocrine-bg);">🌙</div>
+        <div class="tag">Brain Gland 3</div>
+        <h3>Pineal Gland</h3>
+        <p>Produces <strong>melatonin</strong> to regulate circadian rhythms (sleep-wake cycles) and acts as an antioxidant protecting the CNS.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">🔑</div>
+      <div>
+        <h3>Key Summary — Module 3: Hormonal Control &amp; Regulation</h3>
+        <p>
+          <strong>Plant Hormones (3.1):</strong> Six phytohormones — auxins (cell elongation, basipetal transport), cytokinins (cell division, anti-senescence), ethylene (ripening, abscission), abscisic acid (stress, dormancy), gibberellins (elongation + germination), and brassinosteroids (expansion + stress tolerance) — work in concert to regulate plant growth and development.<br><br>
+          <strong>Trends in Hormonal Control (3.2):</strong> Endocrine systems evolved from simple neurohormonal organs in invertebrates (annelids: nereidine; arthropods: ecdysone; echinoderms: gonad-stimulating substance) to a complex network of specialized glands in vertebrates. The trend is toward greater complexity and specificity.<br><br>
+          <strong>Human Endocrine System (3.3–3.4):</strong> A network of ductless glands (pituitary, thyroid, parathyroid, adrenal, pancreas, gonads, pineal) secreting hormones directly into the bloodstream. The hypothalamus–pituitary axis acts as the master regulator. The endocrine system maintains <strong>homeostasis</strong> through feedback mechanisms.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>Biology 1 — Module 3: Hormonal Control &amp; Regulation</strong><br>
+  Philippine Science High School System · Study Notes compiled from Learning Guides 3.1–3.4
+</footer>
+
+</body>
+</html>
